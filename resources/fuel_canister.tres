@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CargoData" format=3 uid="uid://byotdg80vokci"]
+
+[ext_resource type="Script" uid="uid://t7emffacdtea" path="res://features/cargo_item/cargo_data.gd" id="1_vcx43"]
+
+[resource]
+script = ExtResource("1_vcx43")
+cargo_id = &"fuel_canister"
+display_name = "Fuel"
+color = Color(0.74931896, 0.42566854, 0.0025919373, 1)
+required_count = 5
+metadata/_custom_type_script = "uid://t7emffacdtea"

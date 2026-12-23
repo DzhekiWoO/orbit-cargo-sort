@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dxsfbvwlvtfd3"]
+
+[ext_resource type="Script" uid="uid://b4ek1c5artbd0" path="res://features/warehouse_game/warehouse.gd" id="1_vipfh"]
+[ext_resource type="PackedScene" uid="uid://2rlq1p6fkixw" path="res://features/cargo_item/cargo_item.tscn" id="2_kqptg"]
+[ext_resource type="PackedScene" uid="uid://d1mssw4c7443m" path="res://features/shelf/shelf.tscn" id="2_qxb23"]
+[ext_resource type="Resource" uid="uid://b2k4o82vkbx4p" path="res://resources/energy_cell.tres" id="3_kqptg"]
+[ext_resource type="Script" uid="uid://t7emffacdtea" path="res://features/cargo_item/cargo_data.gd" id="3_tbccb"]
+[ext_resource type="Resource" uid="uid://53c7172aphok" path="res://resources/oxygen_tank.tres" id="4_tbccb"]
+[ext_resource type="Resource" uid="uid://byotdg80vokci" path="res://resources/fuel_canister.tres" id="5_llfwm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jln3u"]
+albedo_color = Color(0.6558715, 0.75835556, 0.9720102, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d11mn"]
+material = SubResource("StandardMaterial3D_jln3u")
+size = Vector2(15, 15)
+
+[node name="Warehouse" type="Node3D" unique_id=180909506]
+script = ExtResource("1_vipfh")
+cargo_item_scene = ExtResource("2_kqptg")
+cargo_types = Array[ExtResource("3_tbccb")]([ExtResource("5_llfwm"), ExtResource("4_tbccb"), ExtResource("3_kqptg")])
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=438280270]
+shadow_enabled = true
+shadow_bias = 6.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=451810579]
+mesh = SubResource("PlaneMesh_d11mn")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1397069301]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 4.5, 5.5)
+
+[node name="ShelvesContainer" type="Node3D" parent="." unique_id=300742757]
+
+[node name="Shelf" parent="ShelvesContainer" unique_id=991945424 instance=ExtResource("2_qxb23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
+accepted_data = ExtResource("3_kqptg")
+
+[node name="Shelf2" parent="ShelvesContainer" unique_id=280401252 instance=ExtResource("2_qxb23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+accepted_data = ExtResource("4_tbccb")
+
+[node name="Shelf3" parent="ShelvesContainer" unique_id=2096888870 instance=ExtResource("2_qxb23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
+accepted_data = ExtResource("5_llfwm")
+
+[node name="ItemsContainer" type="Node3D" parent="." unique_id=491659299]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1735781180]
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=1628872848]
+offset_left = 39.0
+offset_top = 15.0
+offset_right = 79.0
+offset_bottom = 38.0
+
+[node name="RestartButton" type="Button" parent="HUD" unique_id=799037198]
+offset_left = 95.0
+offset_top = 75.0
+offset_right = 160.0
+offset_bottom = 106.0
+text = "Restart"

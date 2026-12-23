@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d1mssw4c7443m"]
+
+[ext_resource type="Script" uid="uid://bqkjwxgntawqv" path="res://features/shelf/shelf.gd" id="1_d11mn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jln3u"]
+size = Vector3(2.4, 0.3, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8r66l"]
+size = Vector3(2.4, 0.35, 1.8)
+
+[node name="Shelf" type="Area3D" unique_id=991945424]
+script = ExtResource("1_d11mn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=902086785]
+mesh = SubResource("BoxMesh_jln3u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1283170030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_8r66l")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1207246689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+billboard = 1
+
+[node name="SlotsContainer" type="Node3D" parent="." unique_id=976996013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)

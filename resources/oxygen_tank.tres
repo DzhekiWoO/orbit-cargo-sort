@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CargoData" format=3 uid="uid://53c7172aphok"]
+
+[ext_resource type="Script" uid="uid://t7emffacdtea" path="res://features/cargo_item/cargo_data.gd" id="1_aqave"]
+
+[resource]
+script = ExtResource("1_aqave")
+cargo_id = &"oxygen_tank"
+display_name = "O2"
+color = Color(3.730133e-07, 0.45454502, 0.16240957, 1)
+required_count = 5
+metadata/_custom_type_script = "uid://t7emffacdtea"
