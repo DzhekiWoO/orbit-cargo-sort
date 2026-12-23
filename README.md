@@ -1,26 +1,26 @@
 # Orbit Cargo Sort (MVP)
 
-3D sci-fi cargo sorting prototype built with **Godot 4.8**.
+Учебный 3D-прототип игры-сортировщика в sci-fi сеттинге на **Godot 4.8**.
 
-Created as a practical sandbox for Game QA portfolio: demonstrating understanding of game engine architecture (signals, resources, collisions, UI), manual test design (checklists/test cases), and future test automation (GUT).
+Проект создан как практический полигон для портфолио Game QA: он показывает понимание архитектуры игрового движка (сигналы, ресурсы, коллизии, UI), навыки тест-дизайна (чек-листы и тест-кейсы) и базу для будущих автотестов (GUT).
 
-## Features
-- Click-to-select & click-to-place sorting mechanic (`Energy`, `O2`, `Fuel`).
-- Spawn system with minimum distance check to prevent overlapping hitboxes.
-- Smooth `Tween` animation placing cargo into grid slots on matching shelves.
-- Shelf completion highlight, `Label3D` counters, and full level reset via `Restart` button.
+## Что реализовано
+- Механика сортировки «клик по предмету → клик по стеллажу» (`Energy`, `O2`, `Fuel`).
+- Спавн предметов с проверкой минимальной дистанции (защита от пересечения хитбоксов).
+- Плавная анимация (`Tween`) выкладки груза в сетку на подходящий стеллаж.
+- Подсветка заполненного стеллажа, счётчики `Label3D` и полный сброс уровня кнопкой `Restart`.
 
-## Project Structure
-- `features/cargo_item/` — cargo item scene (`Area3D`) and `CargoData` (`Resource`).
-- `features/shelf/` — target shelf with slot layout and `Label3D` counter.
-- `features/warehouse_game/` — main orchestrator scene connecting signals, spawning, and HUD.
-- `resources/` — `.tres` cargo definitions (`energy_cell`, `fuel_canister`, `oxygen_tank`).
+## Структура проекта
+- `features/cargo_item/` — сцена предмета (`Area3D`) и ресурс `CargoData`.
+- `features/shelf/` — стеллаж-приёмник со счётчиком `Label3D` и логикой выкладки.
+- `features/warehouse_game/` — главная сцена-оркестратор, связывающая сигналы, спавн и HUD.
+- `resources/` — `.tres` файлы с описанием грузов (`energy_cell`, `fuel_canister`, `oxygen_tank`).
 
-## QA Artifacts
-Test checklist and bug reports are maintained in the main QA portfolio repository:
+## Материалы по тестированию (QA)
+Чек-лист и примеры баг-репортов лежат в основном репозитории портфолио:
 👉 [game-qa-portfolio](https://github.com/DzhekiWoO/game-qa-portfolio)
 
-## How to Run
-1. Open **Godot 4.8**.
-2. Import `project.godot`.
-3. Run `res://features/warehouse_game/warehouse.tscn` (`F6`).
+## Как запустить
+1. Открыть **Godot 4.8**.
+2. Импортировать `project.godot`.
+3. Запустить сцену `res://features/warehouse_game/warehouse.tscn` (`F6`).
